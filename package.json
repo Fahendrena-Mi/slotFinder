@@ -31,12 +31,12 @@
   "author": "",
   "repository": {
     "type": "git",
-    "url": "https://github.com/yourusername/node-ts-boilerplate.git"
+    "url": "https://github.com/Fahendrena-Mi/ts-boilerplate.git"
   },
   "bugs": {
-    "url": "https://github.com/yourusername/node-ts-boilerplate/issues"
+    "url": "https://github.com/Fahendrena-Mi/ts-boilerplate/issues"
   },
-  "homepage": "https://github.com/yourusername/node-ts-boilerplate#readme",
+  "homepage": "https://github.com/Fahendrena-Mi/ts-boilerplate#readme",
   "engines": {
     "node": ">=18.0.0",
     "npm": ">=9.0.0"
