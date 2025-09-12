@@ -24,10 +24,14 @@ export const AppDataSource = new DataSource(dataSourceOptions);
 // Initialize the database connection
 export const initializeDatabase = async (): Promise<void> => {
   try {
-    await AppDataSource.initialize();
-    logger.info('Database connection established');
+    await AppDataSource.initialize().then(() => {
+      console.info('Database connection established');
+    }).catch((error) => {
+      logger.error("Error connecting to the database", error);
+      process.exit(1);
+    });
   } catch (error) {
-    logger.error('Error connecting to the database:', error);
+    console.error('Error connecting to the database:', error);
     process.exit(1);
   }
 };
@@ -37,10 +41,10 @@ export const closeDatabase = async (): Promise<void> => {
   try {
     if (AppDataSource.isInitialized) {
       await AppDataSource.destroy();
-      logger.info('Database connection closed');
+      console.info('Database connection closed');
     }
   } catch (error) {
-    logger.error('Error closing database connection:', error);
+    console.error('Error closing database connection:', error);
   }
 };
 
