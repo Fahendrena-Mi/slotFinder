@@ -1,36 +1,31 @@
-# Node.js TypeScript Boilerplate
+# Meeting Slot API
 
-A production-ready Node.js TypeScript boilerplate with Express, TypeORM, and modern best practices for building scalable and maintainable applications.
+A RESTful API for finding available meeting slots based on participants' availability. Built with Node.js, TypeScript, and Express.
 
 ## ✨ Features
 
 - **TypeScript** - Statically typed JavaScript for better developer experience
 - **Express** - Fast, unopinionated web framework for Node.js
-- **TypeORM** - ORM for TypeScript and JavaScript with support for multiple databases
-- **Winston Logging** - Configurable logging with daily rotation and multiple transports
-- **Security Middleware** - Helmet, CORS, rate limiting, and request validation
-- **Authentication** - JWT-based authentication with refresh tokens
-- **Environment Configuration** - Easy configuration using `.env` files
-- **Validation** - Request validation using class-validator and Joi
+- **Modern ES2020+** - Utilizes the latest JavaScript features
+- **RESTful API** - Clean and intuitive API design
+- **Request Validation** - Built-in validation for all API endpoints
 - **Error Handling** - Centralized error handling middleware
-- **Testing** - Ready for unit and integration tests
-- **Docker Support** - Containerized application with Docker
-- **API Documentation** - Auto-generated API documentation (coming soon)
+- **CORS** - Cross-Origin Resource Sharing support
+- **Environment Configuration** - Easy configuration using `.env` files
 
 ## 🚀 Getting Started
 
 ### Prerequisites
 
-- Node.js 16+ (LTS recommended)
+- Node.js 18+ (LTS recommended)
 - npm or yarn
-- PostgreSQL 12+ (or your preferred database)
 
 ### Installation
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/yourusername/node-ts-boilerplate.git
-   cd node-ts-boilerplate
+   git clone https://github.com/yourusername/meeting-slot-api.git
+   cd meeting-slot-api
    ```
 
 2. Install dependencies:
@@ -44,7 +39,7 @@ A production-ready Node.js TypeScript boilerplate with Express, TypeORM, and mod
    ```bash
    cp .env.example .env
    ```
-   Update the `.env` file with your configuration.
+   Update the `.env` file if needed (minimal configuration required).
 
 4. Start the development server:
    ```bash
@@ -52,18 +47,16 @@ A production-ready Node.js TypeScript boilerplate with Express, TypeORM, and mod
    # or
    yarn dev
    ```
+   The API will be available at `http://localhost:3000`
 
 ## 🛠 Project Structure
 
 ```
 src/
 ├── config/           # Configuration files
-│   └── database.ts   # Database configuration
 ├── controllers/      # Route controllers
-├── entities/         # TypeORM entities
 ├── middlewares/      # Express middlewares
 ├── routes/           # Route definitions
-├── services/         # Business logic
 ├── types/            # TypeScript type definitions
 ├── utils/            # Utility functions
 ├── validations/      # Request validation schemas
@@ -73,30 +66,79 @@ src/
 
 ## 🔧 Configuration
 
-Copy `.env.example` to `.env` and update the following variables:
+Minimal configuration is required. Copy `.env.example` to `.env` and update if needed:
 
 ```env
 # Server
 NODE_ENV=development
 PORT=3000
 
-# Database
-DB_HOST=localhost
-DB_PORT=5432
-DB_USERNAME=postgres
-DB_PASSWORD=postgres
-DB_NAME=node_ts_boilerplate
-
-# JWT
-JWT_SECRET=your_jwt_secret
-JWT_EXPIRES_IN=1d
-REFRESH_TOKEN_EXPIRES_IN=7d
+# CORS (allow all origins in development)
+CORS_ORIGIN=*
 
 # Logging
 LOG_LEVEL=info
+```
 
-# CORS
-CORS_ORIGIN=*
+## 📚 API Documentation
+
+### Find Available Slots
+
+**Endpoint:** `POST /meetings/slots`
+
+Find available meeting slots based on participants' availability.
+
+**Request Body:**
+```json
+{
+  "durationRequestedInMn": 60,
+  "participants": [
+    {
+      "name": "John",
+      "availability": [
+        {
+          "start": "2025-09-16T09:00:00+03:00",
+          "end": "2025-09-16T17:00:00+03:00"
+        }
+      ]
+    },
+    {
+      "name": "Jane",
+      "availability": [
+        {
+          "start": "2025-09-16T10:00:00+03:00",
+          "end": "2025-09-16T16:00:00+03:00"
+        }
+      ]
+    }
+  ]
+}
+```
+
+**Response:**
+```json
+[
+  {
+    "start": "2025-09-16T10:00:00+03:00",
+    "end": "2025-09-16T11:00:00+03:00",
+    "attendees": ["John", "Jane"]
+  },
+  {
+    "start": "2025-09-16T11:00:00+03:00",
+    "end": "2025-09-16T12:00:00+03:00",
+    "attendees": ["John", "Jane"]
+  },
+  {
+    "start": "2025-09-16T14:00:00+03:00",
+    "end": "2025-09-16T15:00:00+03:00",
+    "attendees": ["John", "Jane"]
+  },
+  {
+    "start": "2025-09-16T15:00:00+03:00",
+    "end": "2025-09-16T16:00:00+03:00",
+    "attendees": ["John", "Jane"]
+  }
+]
 ```
 
 ## 🚦 Scripts

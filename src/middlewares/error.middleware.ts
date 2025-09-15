@@ -1,13 +1,8 @@
-// src/middlewares/error.middleware.ts
-import { Request, Response, NextFunction } from 'express';
+import { Request, Response } from 'express';
 import { AppError } from '../utils/errors';
 import config from '../config'; // Import config for NODE_ENV
 
-/**
- * Global error handling middleware for Express.
- * Differentiates between operational and programming errors.
- */
-const errorHandler = (err: Error, req: Request, res: Response, next: NextFunction) => {
+const errorHandler = (err: Error, req: Request, res: Response) => {
   // Default to 500 status code and generic message for unknown errors
   let statusCode = 500;
   let message = 'Something went wrong!';
